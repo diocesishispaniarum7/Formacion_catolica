@@ -154,7 +154,7 @@ if(WIN32)
         "Delete '$SMPROGRAMS\\\\Utilidades\\\\Formación católica.lnk'\n  RMDir '$SMPROGRAMS\\\\Utilidades'\n  Delete '$DESKTOP\\\\Formación católica.lnk'")
     set(CPACK_NSIS_MODIFY_PATH OFF)
     set(CPACK_NSIS_ENABLE_UNINSTALL_BEFORE_INSTALL ON)
-    set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE.txt")
+    set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE")
 
     include(CPack)
 endif()

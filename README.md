@@ -45,6 +45,14 @@ cmake --build build
 
 Si no usas Ninja, omite `-G Ninja`.
 
+## AppImage (Linux)
+
+```bash
+./packaging/build-appimage.sh
+```
+
+El AppImage se genera en `dist/`.
+
 ## Datos y base de datos
 
 - La aplicación usa un archivo local `catequesi.db` (SQLite).

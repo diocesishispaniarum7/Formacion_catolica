@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Formación católica
+Comment=Gestión de datos de catequesis de una parroquia
+Exec=appFormacion_catolica
+Icon=formacion-catolica
+Terminal=false
+Categories=Education;Office;
