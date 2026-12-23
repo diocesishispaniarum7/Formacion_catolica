@@ -1,0 +1,16 @@
+.pragma library
+
+var primary = "#5b6abf"
+var primaryDark = "#4a59af"
+var warning = "#f59e0b"
+var warningDark = "#d97706"
+var danger = "#dc3545"
+var dangerDark = "#b02a37"
+var success = "#198754"
+var bg = "#f0f4f8"
+var card = "#ffffff"
+var textMuted = "#6b7280"
+var textDark = "#222222"
+var border = "#cccccc"
+var selection = "#dde3fb"
+var tabIdle = "#dfe4ee"

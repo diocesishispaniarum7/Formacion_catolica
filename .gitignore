@@ -1,0 +1,22 @@
+# Compilación
+build/
+build-*/
+
+# Distribución
+dist/
+dist-*/
+
+# Base de datos local (se crea automáticamente al ejecutar el programa)
+catequesi.db
+*.db
+
+# CMake / Qt Creator
+CMakeUserPresets.json
+CMakeLists.txt.user
+*.user
+*.autosave
+.qtcreator/
+
+# Sistema
+.DS_Store
+Thumbs.db
