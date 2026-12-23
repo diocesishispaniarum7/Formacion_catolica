@@ -1,0 +1,11 @@
+Formación católica
+==================
+
+Aplicación de escritorio para la gestión de datos de catequesis de una parroquia.
+
+- Los datos se guardan localmente en el equipo.
+- La base de datos (catequesi.db) se crea automáticamente si no existe.
+- Para desinstalar: Configuración -> Aplicaciones -> Aplicaciones instaladas.
+
+Autor: Juan Miguel Martin
+Contacto: diocesis.hispaniarum7@gmail.com

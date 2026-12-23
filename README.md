@@ -53,6 +53,22 @@ Si no usas Ninja, omite `-G Ninja`.
 
 El AppImage se genera en `dist/`.
 
+## Instalador de Windows
+
+Con la carpeta `dist/Formacion_catolica-1.0.0-win64/` ya desplegada:
+
+```bash
+./packaging/build-windows-installer.sh
+```
+
+En Windows también puedes usar:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File packaging\build-windows-installer.ps1
+```
+
+El instalador se genera en `dist/Formacion_catolica-1.0.0-win64-setup.exe`.
+
 ## Datos y base de datos
 
 - La aplicación usa un archivo local `catequesi.db` (SQLite).

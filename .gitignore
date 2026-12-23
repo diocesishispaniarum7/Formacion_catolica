@@ -4,7 +4,6 @@ build-*/
 
 # Distribución
 dist/
-dist-*/
 
 # Base de datos local (se crea automáticamente al ejecutar el programa)
 catequesi.db
