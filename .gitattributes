@@ -1,0 +1,36 @@
+* text=auto
+
+# Scripts / archivos de plataforma
+*.sh   text eol=lf
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+*.nsi  text eol=crlf
+*.desktop text eol=lf
+
+# Código fuente
+*.c text
+*.cpp text
+*.h text
+*.hpp text
+*.qml text
+*.js text
+*.md text
+*.txt text
+*.xml text
+*.json text
+*.yml text
+*.yaml text
+*.cmake text
+CMakeLists.txt text
+
+# Binarios / imágenes
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.icns binary
+*.pdf binary
+*.zip binary
+*.xz binary
+*.gz binary
