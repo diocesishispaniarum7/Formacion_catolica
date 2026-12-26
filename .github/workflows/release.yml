@@ -59,7 +59,7 @@ jobs:
         run: cpack --config build/CPackConfig.cmake -G ${{ matrix.cpack_generator }} -B packages
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: packages-${{ matrix.os }}
           path: packages/*
