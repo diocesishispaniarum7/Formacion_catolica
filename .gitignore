@@ -1,20 +1,29 @@
 # Compilación
 build/
 build-*/
+CMakeUserPresets.json
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
 
 # Distribución
 dist/
+out/
 
 # Base de datos local (se crea automáticamente al ejecutar el programa)
-catequesi.db
 *.db
+*.db-*
 
-# CMake / Qt Creator
-CMakeUserPresets.json
-CMakeLists.txt.user
+# Qt / IDE
 *.user
 *.autosave
+*.qmlc
+*.jsc
+.qtc_clangd/
 .qtcreator/
+.idea/
+.vscode/
 
 # Sistema
 .DS_Store

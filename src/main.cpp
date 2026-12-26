@@ -1,8 +1,8 @@
 #include "appbackend.h"
 #include "database.h"
 
-#include <QFont>
 #include <QApplication>
+#include <QFont>
 #include <QIcon>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
@@ -14,34 +14,34 @@
 int main(int argc, char* argv[])
 {
     QApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("FormacionCatolica"));
+    app.setApplicationName(QStringLiteral("catholic-formation"));
     app.setApplicationDisplayName(QStringLiteral("Formación católica"));
-    app.setOrganizationName(QStringLiteral("FormacionCatolica"));
-    app.setApplicationVersion(QStringLiteral("1.0"));
-    app.setDesktopFileName(QStringLiteral("appFormacion_catolica"));
+    app.setOrganizationName(QStringLiteral("CatholicFormation"));
+    app.setApplicationVersion(QStringLiteral("1.0.0"));
+    app.setDesktopFileName(QStringLiteral("catholic-formation"));
     app.setWindowIcon(QIcon(QStringLiteral(":/assets/programa_icon.jpeg")));
 
     QFont font(QStringLiteral("Noto Sans"));
     font.setPointSize(10);
     app.setFont(font);
 
-    // Estil base de Qt Quick Controls; els controls es personalitzen a QML.
+    // Estilo base de Qt Quick Controls; los controles se personalizan en QML.
     QQuickStyle::setStyle(QStringLiteral("Basic"));
 
     try {
         database::init();
     } catch (const std::exception& error) {
-        qCritical("No s'ha pogut inicialitzar la base de dades: %s", error.what());
+        qCritical("No se ha podido inicializar la base de datos: %s", error.what());
         return 1;
     }
 
-    // El backend s'ha de destruir després de l'engine QML perquè els
-    // bindings de la interfície no quedin orfes en tancar l'aplicació.
+    // El backend se debe destruir después del engine QML para que los
+    // bindings de la interfaz no queden huérfanos al cerrar la aplicación.
     AppBackend backend;
 
     QQmlApplicationEngine engine;
     engine.rootContext()->setContextProperty(QStringLiteral("backend"), &backend);
-    engine.load(QUrl(QStringLiteral("qrc:/qml/Main.qml")));
+    engine.load(QUrl(QStringLiteral("qrc:/src/qml/Main.qml")));
 
     if (engine.rootObjects().isEmpty()) {
         return 1;

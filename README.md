@@ -37,13 +37,21 @@ sudo dnf install qt6-qtbase-devel qt6-qtdeclarative-devel cmake ninja-build gcc-
 
 ## Compilar y ejecutar
 
+Con CMake Presets (recomendado):
+
 ```bash
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build
-./build/appFormacion_catolica
+cmake --preset dev
+cmake --build --preset dev
+./build/dev/catholic-formation
 ```
 
-Si no usas Ninja, omite `-G Ninja`.
+Build de release:
+
+```bash
+cmake --preset release
+cmake --build --preset release
+./build/release/catholic-formation
+```
 
 ## AppImage (Linux)
 
@@ -55,7 +63,7 @@ El AppImage se genera en `dist/`.
 
 ## Instalador de Windows
 
-Con la carpeta `dist/Formacion_catolica-1.0.0-win64/` ya desplegada:
+Con la carpeta `dist/catholic-formation-<version>-win64/` ya desplegada:
 
 ```bash
 ./packaging/build-windows-installer.sh
@@ -67,13 +75,26 @@ En Windows también puedes usar:
 powershell -ExecutionPolicy Bypass -File packaging\build-windows-installer.ps1
 ```
 
-El instalador se genera en `dist/Formacion_catolica-1.0.0-win64-setup.exe`.
+El instalador se genera en `dist/catholic-formation-<version>-win64-setup.exe`.
 
 ## Datos y base de datos
 
 - La aplicación usa un archivo local `catequesi.db` (SQLite).
 - Si no existe, se crea automáticamente al arrancar, con la estructura necesaria y sin datos.
 - Esto permite usar el programa como plantilla: descarga, compila/ejecuta y empieza a registrar datos.
+
+## Estructura del proyecto
+
+- `src/`: código C++ (núcleo y arranque).
+- `src/qml/`: interfaz QML.
+- `assets/`: recursos gráficos originales.
+- `tests/`: pruebas.
+- `packaging/`: archivos de empaquetado/instalación.
+- `.github/`: CI, plantillas y automatización.
+
+## Contribuir
+
+Consulta [CONTRIBUTING.md](CONTRIBUTING.md) y el [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## Licencia
 

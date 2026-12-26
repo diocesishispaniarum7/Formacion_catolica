@@ -821,8 +821,8 @@ int main(int argc, char* argv[])
     const QString dbPath = tempDir.filePath(QStringLiteral("catequesi_cpp_test.db"));
     qputenv("CATEQUESI_DB", dbPath.toLocal8Bit());
 
-    QCoreApplication::setOrganizationName(QStringLiteral("FormacionCatolicaTest"));
-    QCoreApplication::setApplicationName(QStringLiteral("FormacionCatolicaTest"));
+    QCoreApplication::setOrganizationName(QStringLiteral("CatholicFormationTest"));
+    QCoreApplication::setApplicationName(QStringLiteral("catholic-formation-test"));
     QSettings::setDefaultFormat(QSettings::IniFormat);
     QSettings::setPath(QSettings::IniFormat, QSettings::UserScope,
                        tempDir.path());

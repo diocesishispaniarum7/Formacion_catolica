@@ -10,7 +10,7 @@ VERSION="${VERSION:-1.0.0}"
 TRABAJO="$RAIZ/build-appimage"
 APPDIR="$TRABAJO/AppDir"
 DIST_DIR="$RAIZ/dist"
-SALIDA="$DIST_DIR/Formacion_catolica-${VERSION}-x86_64.AppImage"
+SALIDA="$DIST_DIR/catholic-formation-${VERSION}-x86_64.AppImage"
 
 mkdir -p "$TRABAJO"
 
@@ -24,10 +24,10 @@ echo "==> 2/6 Preparando AppDir"
 rm -rf "$APPDIR"
 DESTDIR="$APPDIR" cmake --install "$TRABAJO/build"
 
-install -Dm644 "$RAIZ/packaging/formacion-catolica.desktop" \
-    "$APPDIR/usr/share/applications/formacion-catolica.desktop"
+install -Dm644 "$RAIZ/packaging/catholic-formation.desktop" \
+    "$APPDIR/usr/share/applications/catholic-formation.desktop"
 install -Dm644 "$RAIZ/assets/programa_icon.png" \
-    "$APPDIR/usr/share/icons/hicolor/256x256/apps/formacion-catolica.png"
+    "$APPDIR/usr/share/icons/hicolor/256x256/apps/catholic-formation.png"
 
 echo "==> 3/6 Descargando herramientas (si falta alguna)"
 descargar() {
@@ -67,7 +67,7 @@ echo "==> 5/6 Empaquetando bibliotecas y recursos de Qt"
 
 export PATH="$TRABAJO/squashfs-root/usr/bin:$PATH"
 export LD_LIBRARY_PATH="$TRABAJO/squashfs-root/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-export QML_SOURCES_PATHS="$RAIZ/qml"
+export QML_SOURCES_PATHS="$RAIZ/src/qml"
 export EXTRA_PLATFORM_PLUGINS="libqoffscreen.so;libqminimal.so"
 "$TRABAJO/squashfs-root/usr/bin/linuxdeploy-plugin-qt" --appdir "$APPDIR"
 

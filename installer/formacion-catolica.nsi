@@ -1,7 +1,7 @@
 /*
  * Instalador de Windows 11 para Formación católica.
  *
- * Instala la aplicación en C:\Program Files\Formacion catolica, crea un
+ * Instala la aplicación en C:\Program Files\CatholicFormation, crea un
  * acceso directo en el escritorio y otro en Inicio -> Utilidades.
  *
  * Compilar desde la raíz del proyecto:
@@ -26,15 +26,15 @@
 !define PROJECT_DIR ".."
 
 !ifndef SOURCE_DIR
-  !define SOURCE_DIR "${PROJECT_DIR}/dist/Formacion_catolica-${APP_VERSION}-win64"
+  !define SOURCE_DIR "${PROJECT_DIR}/dist/catholic-formation-${APP_VERSION}-win64"
 !endif
 
 !define APP_NAME        "Formación católica"
-!define APP_EXE         "bin\\appFormacion_catolica.exe"
+!define APP_EXE         "bin\\catholic-formation.exe"
 !define APP_ICON_FILE  "assets\\programa_icon.ico"
 !define APP_PUBLISHER   "Juan Miguel Martin"
 !define APP_CONTACT     "diocesis.hispaniarum7@gmail.com"
-!define APP_REG_KEY     "Software\Microsoft\Windows\CurrentVersion\Uninstall\FormacionCatolica"
+!define APP_REG_KEY     "Software\Microsoft\Windows\CurrentVersion\Uninstall\CatholicFormation"
 !define APP_SHORTCUT    "Formación católica"
 !define APP_MENU_FOLDER "Utilidades"
 
@@ -45,8 +45,8 @@
 Name "${APP_NAME}"
 Caption "Instalar ${APP_NAME}"
 BrandingText "${APP_PUBLISHER}"
-OutFile "${PROJECT_DIR}/dist/Formacion_catolica-${APP_VERSION}-win64-setup.exe"
-InstallDir "$PROGRAMFILES64\Formacion catolica"
+OutFile "${PROJECT_DIR}/dist/catholic-formation-${APP_VERSION}-win64-setup.exe"
+InstallDir "$PROGRAMFILES64\CatholicFormation"
 InstallDirRegKey HKLM "${APP_REG_KEY}" "InstallLocation"
 
 ; Program Files requiere permisos de administrador.

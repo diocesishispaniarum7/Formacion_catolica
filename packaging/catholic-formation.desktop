@@ -2,7 +2,8 @@
 Type=Application
 Name=Formación católica
 Comment=Gestión de datos de catequesis de una parroquia
-Exec=appFormacion_catolica
-Icon=formacion-catolica
+Exec=catholic-formation
+Icon=catholic-formation
 Terminal=false
 Categories=Education;Office;
+StartupWMClass=catholic-formation

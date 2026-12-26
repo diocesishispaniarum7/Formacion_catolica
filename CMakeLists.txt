@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.21)
 
-project(Formacion_catolica
+project(catholic-formation
     VERSION 1.0.0
     DESCRIPTION "Formación católica (Qt 6 + QML)"
     LANGUAGES CXX
@@ -9,6 +9,9 @@ project(Formacion_catolica
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+include(GNUInstallDirs)
 
 find_package(Qt6 6.5 REQUIRED COMPONENTS
     Core
@@ -17,8 +20,8 @@ find_package(Qt6 6.5 REQUIRED COMPONENTS
     Qml
     Quick
     QuickControls2
-    Sql
     QuickDialogs2
+    Sql
     PrintSupport
 )
 
@@ -26,16 +29,16 @@ find_package(ZLIB REQUIRED)
 
 qt_standard_project_setup()
 
-# Contingut importat de Figma (opcional).
+# Contenido importado de Figma (opcional).
 if(EXISTS "${CMAKE_CURRENT_LIST_DIR}/importedcontent/CMakeLists.txt")
     add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/importedcontent)
 endif()
 
 # ---------------------------------------------------------------------------
-# Nucli de l'aplicació: configuració, idiomes, accés a dades i models
+# Núcleo de la aplicación: configuración, idiomas, acceso a datos y modelos
 # ---------------------------------------------------------------------------
 
-add_library(formacion_core STATIC
+add_library(catholic-formation-core STATIC
     src/config.h
     src/config.cpp
     src/tablesconfig.h
@@ -54,102 +57,121 @@ add_library(formacion_core STATIC
     src/appbackend.cpp
 )
 
-target_link_libraries(formacion_core PUBLIC Qt6::Core Qt6::Gui Qt6::Widgets Qt6::PrintSupport Qt6::Sql ZLIB::ZLIB)
-target_include_directories(formacion_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_link_libraries(catholic-formation-core PUBLIC
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Widgets
+    Qt6::PrintSupport
+    Qt6::Sql
+    ZLIB::ZLIB
+)
+target_include_directories(catholic-formation-core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+
+if(MSVC)
+    target_compile_options(catholic-formation-core PRIVATE /W4)
+else()
+    target_compile_options(catholic-formation-core PRIVATE -Wall -Wextra -Wpedantic)
+endif()
 
 # ---------------------------------------------------------------------------
-# Executable i recursos QML incrustats
+# Ejecutable y recursos QML incrustados
 # ---------------------------------------------------------------------------
 
-set(FORMACION_QML_FILES
-    qml/Main.qml
-    qml/HomePage.qml
-    qml/SettingsDialog.qml
-    qml/SelectOptionsDialog.qml
-    qml/AboutDialog.qml
-    qml/NewRecordPage.qml
-    qml/DataTablePage.qml
-    qml/EditRecordPage.qml
-    qml/RecordForm.qml
-    qml/FormField.qml
-    qml/AppButton.qml
-    qml/AppTextField.qml
-    qml/AppComboBox.qml
-    qml/Theme.js
+set(APP_QML_FILES
+    src/qml/Main.qml
+    src/qml/HomePage.qml
+    src/qml/SettingsDialog.qml
+    src/qml/SelectOptionsDialog.qml
+    src/qml/AboutDialog.qml
+    src/qml/NewRecordPage.qml
+    src/qml/DataTablePage.qml
+    src/qml/EditRecordPage.qml
+    src/qml/RecordForm.qml
+    src/qml/FormField.qml
+    src/qml/AppButton.qml
+    src/qml/AppTextField.qml
+    src/qml/AppComboBox.qml
+    src/qml/Theme.js
 )
 
-set(FORMACION_ASSETS
+set(APP_ASSETS
     assets/espiritu_santo.png
     assets/cabeza_jesus.png
     assets/programa_icon.jpeg
 )
 
-qt_add_executable(appFormacion_catolica
+qt_add_executable(catholic-formation
     src/main.cpp
 )
 
 # Icono del ejecutable en Windows (.ico embebido como recurso).
 if(WIN32)
-    target_sources(appFormacion_catolica PRIVATE assets/app_icon.rc)
-    set_target_properties(appFormacion_catolica PROPERTIES WIN32_EXECUTABLE TRUE)
+    target_sources(catholic-formation PRIVATE assets/app_icon.rc)
+    set_target_properties(catholic-formation PROPERTIES WIN32_EXECUTABLE TRUE)
 endif()
 
-target_link_libraries(appFormacion_catolica PRIVATE
-    formacion_core
+target_link_libraries(catholic-formation PRIVATE
+    catholic-formation-core
     Qt6::Gui
     Qt6::Qml
     Qt6::Quick
     Qt6::QuickControls2
 )
 
-qt_add_resources(appFormacion_catolica "app_qml"
+if(MSVC)
+    target_compile_options(catholic-formation PRIVATE /W4)
+else()
+    target_compile_options(catholic-formation PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
+qt_add_resources(catholic-formation "app_qml"
     PREFIX "/"
-    FILES ${FORMACION_QML_FILES}
+    FILES ${APP_QML_FILES}
 )
 
-qt_add_resources(appFormacion_catolica "app_assets"
+qt_add_resources(catholic-formation "app_assets"
     PREFIX "/"
-    FILES ${FORMACION_ASSETS}
+    FILES ${APP_ASSETS}
 )
 
-set_target_properties(appFormacion_catolica PROPERTIES
+set_target_properties(catholic-formation PROPERTIES
+    OUTPUT_NAME "catholic-formation"
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
     MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
     MACOSX_BUNDLE TRUE
-    WIN32_EXECUTABLE TRUE
 )
 
-install(TARGETS appFormacion_catolica
+install(TARGETS catholic-formation
     BUNDLE DESTINATION .
-    RUNTIME DESTINATION bin
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
 
 # ---------------------------------------------------------------------------
-# Paquet Windows (NSIS): instal·la a Program Files, menú Inici (Utilitats)
-# i crea un accés directe a l'escriptori.
+# Paquete Windows (NSIS): instala a Program Files, menú Inicio (Utilidades)
+# y crea un acceso directo al escritorio.
 # ---------------------------------------------------------------------------
 if(WIN32)
-    # Desplegament de dependències Qt (funciona quan hi ha qtpaths de target;
-    # en cross-compilació MinGW pot caldre usar build-win/deploy_win.py).
+    # Despliegue de dependencias Qt (funciona cuando hay qtpaths de target;
+    # en cross-compilación MinGW puede hacer falta usar build-win/deploy_win.py).
     if(COMMAND qt_generate_deploy_qml_app_script)
         qt_generate_deploy_qml_app_script(
-            TARGET appFormacion_catolica
+            TARGET catholic-formation
             OUTPUT_SCRIPT deploy_script
             NO_UNSUPPORTED_PLATFORM_ERROR
         )
-        # install(SCRIPT ${deploy_script}) # opcional: activa-ho si el teu entorn té qtpaths de target
+        # install(SCRIPT ${deploy_script}) # opcional: activar si el entorno tiene qtpaths de target
     endif()
 
     set(CPACK_GENERATOR "NSIS")
-    set(CPACK_PACKAGE_NAME "FormacionCatolica")
-    set(CPACK_PACKAGE_VENDOR "FormacionCatolica")
-    set(CPACK_PACKAGE_INSTALL_DIRECTORY "FormacionCatolica")
-    # Instal·lació a C:\\Program Files (requereix elevació, gestionada per NSIS).
+    set(CPACK_PACKAGE_NAME "catholic-formation")
+    set(CPACK_PACKAGE_VENDOR "CatholicFormation")
+    set(CPACK_PACKAGE_INSTALL_DIRECTORY "CatholicFormation")
+    # Instalación en C:\\Program Files (requiere elevación, gestionada por NSIS).
     set(CPACK_NSIS_INSTALL_ROOT "$PROGRAMFILES64")
-    set(CPACK_PACKAGE_EXECUTABLES "appFormacion_catolica;Formación católica")
+    set(CPACK_PACKAGE_EXECUTABLES "catholic-formation;Formación católica")
     # Acceso directo en Menú Inicio > Utilidades y en el Escritorio.
     set(CPACK_NSIS_CREATE_ICONS_EXTRA
-        "CreateDirectory '$SMPROGRAMS\\\\Utilidades'\n  CreateShortCut '$SMPROGRAMS\\\\Utilidades\\\\Formación católica.lnk' '$INSTDIR\\\\bin\\\\appFormacion_catolica.exe'\n  CreateShortCut '$DESKTOP\\\\Formación católica.lnk' '$INSTDIR\\\\bin\\\\appFormacion_catolica.exe'")
+        "CreateDirectory '$SMPROGRAMS\\\\Utilidades'\n  CreateShortCut '$SMPROGRAMS\\\\Utilidades\\\\Formación católica.lnk' '$INSTDIR\\\\bin\\\\catholic-formation.exe'\n  CreateShortCut '$DESKTOP\\\\Formación católica.lnk' '$INSTDIR\\\\bin\\\\catholic-formation.exe'")
     set(CPACK_NSIS_DELETE_ICONS_EXTRA
         "Delete '$SMPROGRAMS\\\\Utilidades\\\\Formación católica.lnk'\n  RMDir '$SMPROGRAMS\\\\Utilidades'\n  Delete '$DESKTOP\\\\Formación católica.lnk'")
     set(CPACK_NSIS_MODIFY_PATH OFF)
@@ -160,30 +182,36 @@ if(WIN32)
 endif()
 
 # ---------------------------------------------------------------------------
-# Proves d'integració (backend + arrencada de la interfície QML)
+# Pruebas de integración (backend + arranque de la interfaz QML)
 # ---------------------------------------------------------------------------
 
 include(CTest)
 
 if(BUILD_TESTING)
-    add_executable(formacion_smoke_test tests/smoke_test.cpp)
-    target_link_libraries(formacion_smoke_test PRIVATE
-        formacion_core
+    add_executable(catholic-formation-smoke-test tests/smoke_test.cpp)
+    target_link_libraries(catholic-formation-smoke-test PRIVATE
+        catholic-formation-core
         Qt6::Gui
         Qt6::Qml
         Qt6::Quick
         Qt6::QuickControls2
     )
-    target_compile_definitions(formacion_smoke_test PRIVATE
-        FORMACION_QML_DIR="${CMAKE_CURRENT_SOURCE_DIR}/qml"
+    target_compile_definitions(catholic-formation-smoke-test PRIVATE
+        FORMACION_QML_DIR="${CMAKE_CURRENT_SOURCE_DIR}/src/qml"
     )
 
-    qt_add_resources(formacion_smoke_test "test_assets"
+    if(MSVC)
+        target_compile_options(catholic-formation-smoke-test PRIVATE /W4)
+    else()
+        target_compile_options(catholic-formation-smoke-test PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+
+    qt_add_resources(catholic-formation-smoke-test "test_assets"
         PREFIX "/"
-        FILES ${FORMACION_ASSETS}
+        FILES ${APP_ASSETS}
     )
 
-    add_test(NAME smoke_test COMMAND formacion_smoke_test)
+    add_test(NAME smoke_test COMMAND catholic-formation-smoke-test)
     set_tests_properties(smoke_test PROPERTIES
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software"
     )
